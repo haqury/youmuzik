@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+downloads/
+*.mp3
+*.m4a
+*.opus
+*.flac
+.youmuzik.json

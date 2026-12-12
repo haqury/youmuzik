@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YouMuzik</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">локальная музыка</p>
+      <h1>YouMuzik</h1>
+      <p class="lead">Вставь плейлист YouTube Music — приложение заберёт только аудио и сложит треки в папку.</p>
+    </header>
+
+    <section class="card">
+      <label class="field">
+        <span>Ссылка на плейлист или трек</span>
+        <input id="url" type="url" placeholder="https://music.youtube.com/playlist?list=..." />
+      </label>
+
+      <div class="grid">
+        <label class="field">
+          <span>Формат</span>
+          <select id="format">
+            <option value="mp3" selected>MP3 192 kbps</option>
+            <option value="m4a">M4A</option>
+            <option value="opus">Opus</option>
+            <option value="flac">FLAC</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Cookies браузера</span>
+          <select id="browser">
+            <option value="none" selected>Не нужны</option>
+            <option value="chrome">Chrome</option>
+            <option value="edge">Edge</option>
+            <option value="firefox">Firefox</option>
+            <option value="brave">Brave</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Папка сохранения</span>
+        <input id="folder" type="text" value="{{ default_folder }}" />
+      </label>
+
+      <label class="field">
+        <span>Файл cookies.txt, если браузер закрыт для чтения</span>
+        <input id="cookies" type="text" placeholder="C:\Users\...\cookies.txt" />
+      </label>
+
+      <div class="actions">
+        <button id="previewBtn" class="primary">Показать треки</button>
+        <button id="downloadBtn" class="accent" disabled>Скачать выбранные</button>
+        <button id="cancelBtn" class="ghost" hidden>Остановить</button>
+        <button id="openBtn" class="ghost">Открыть папку</button>
+      </div>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section id="playlistCard" class="card hidden">
+      <div class="playlist-head">
+        <div>
+          <h2 id="playlistTitle">Плейлист</h2>
+          <p id="playlistMeta" class="muted"></p>
+        </div>
+        <label class="check-all">
+          <input id="selectAll" type="checkbox" checked />
+          все
+        </label>
+      </div>
+      <div class="progress-wrap hidden" id="progressWrap">
+        <div class="progress-bar"><span id="progressFill"></span></div>
+        <p id="progressText" class="muted"></p>
+      </div>
+      <ul id="trackList" class="tracks"></ul>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
